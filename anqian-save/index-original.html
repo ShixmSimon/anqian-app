@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="安安存钱罐">
+<title>安安存钱罐</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f5f4f0;color:#2C2C2A;line-height:1.5;min-height:100vh;}
+  .wrap{max-width:480px;margin:0 auto;padding:16px 14px;}
+  .banner{background:#EEEDFE;border-radius:12px;padding:14px 16px;margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+  .banner-ico{font-size:24px;}
+  .banner-txt{font-size:14px;color:#3C3489;line-height:1.5;}
+  .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;}
+  .sc{background:#fff;border-radius:10px;padding:14px 10px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,0.06);}
+  .sl{font-size:12px;color:#888780;margin-bottom:4px;}
+  .sv{font-size:22px;font-weight:600;}
+  .tbar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+  .tbtn{padding:6px 16px;border:1px solid #B4B2A9;border-radius:20px;background:transparent;font-size:14px;cursor:pointer;color:#5F5E5A;transition:all 0.2s;white-space:nowrap;}
+  .tbtn.on{background:#534AB7;color:#fff;border-color:#534AB7;}
+  .pnl{display:none;}
+  .pnl.on{display:block;}
+  .sect{font-size:13px;color:#5F5E5A;margin:16px 0 10px;font-weight:600;letter-spacing:0.3px;}
+  .tr{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid #e8e6e0;border-radius:10px;margin-bottom:7px;background:#fff;}
+  .ti{display:flex;align-items:center;gap:10px;min-width:0;flex:1;}
+  .tic{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+  .tn{font-size:14px;font-weight:500;color:#2C2C2A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tn.done{text-decoration:line-through;color:#888780;}
+  .td2{font-size:12px;color:#888780;margin-top:2px;}
+  .tc{font-size:13px;font-weight:600;color:#3B6D11;background:#EAF3DE;padding:3px 10px;border-radius:12px;white-space:nowrap;}
+  .tc.dk{background:#D3D1C7;color:#888780;}
+  .ab{border:none;background:#534AB7;color:#fff;border-radius:8px;padding:6px 14px;font-size:13px;cursor:pointer;white-space:nowrap;font-weight:500;transition:opacity 0.2s;}
+  .ab:disabled{background:#D3D1C7;color:#888780;cursor:default;}
+  .ab:active:not(:disabled){opacity:0.8;}
+  .rc{display:flex;align-items:center;gap:12px;padding:14px 12px;border:1px solid #e8e6e0;border-radius:12px;margin-bottom:8px;background:#fff;}
+  .ri{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+  .rn{font-size:14px;font-weight:500;}
+  .rp{font-size:12px;color:#888780;margin-top:3px;}
+  .pb{background:#D3D1C7;border-radius:4px;height:7px;flex:1;overflow:hidden;}
+  .pf{height:7px;border-radius:4px;background:#534AB7;transition:width 0.4s;}
+  .rbtn{margin-left:auto;padding:6px 16px;border-radius:8px;border:1px solid #B4B2A9;background:transparent;font-size:13px;cursor:pointer;white-space:nowrap;font-weight:500;color:#5F5E5A;transition:all 0.2s;}
+  .rbtn.can{background:#639922;color:#fff;border-color:#639922;}
+  .rbtn:active.can{opacity:0.85;}
+  .hr{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid #e8e6e0;font-size:14px;}
+  .hr:last-child{border-bottom:none;}
+  .hc{font-weight:600;color:#3B6D11;}
+  .hc.m{color:#A32D2D;}
+  .ht{font-size:12px;color:#888780;}
+  .rstb{border:1px solid #B4B2A9;background:transparent;color:#888780;padding:5px 14px;border-radius:8px;font-size:13px;cursor:pointer;}
+  .rstb:active{opacity:0.7;}
+  .tipbox{background:#534AB7;color:#fff;padding:8px 20px;border-radius:20px;font-size:14px;display:none;margin-bottom:14px;text-align:center;font-weight:500;animation:fadeIn 0.3s;}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .empty-msg{padding:24px;text-align:center;color:#888780;font-size:14px;}
+  .total-bar{background:#EAF3DE;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:13px;color:#3B6D11;display:flex;justify-content:space-between;font-weight:500;}
+  .custom-box{border:1px solid #534AB7;border-radius:12px;padding:16px;margin-bottom:8px;background:#EEEDFE;}
+  .custom-box label{font-size:14px;font-weight:500;color:#3C3489;display:block;margin-bottom:8px;}
+  .custom-box input{width:100%;border:1px solid #B4B2A9;border-radius:8px;padding:8px 12px;font-size:14px;background:#fff;color:#2C2C2A;outline:none;}
+  .custom-box input:focus{border-color:#534AB7;}
+  .custom-box .row{display:flex;gap:10px;margin-top:8px;}
+  .custom-box .row input{flex:1;}
+  .custom-box .row button{border:none;background:#534AB7;color:#fff;border-radius:8px;padding:8px 20px;font-size:14px;cursor:pointer;font-weight:500;white-space:nowrap;}
+  .custom-box .row button:active{opacity:0.85;}
+  .custom-box .row button:disabled{background:#D3D1C7;color:#888780;}
+  .sync-box{background:#fff;border:1px solid #e8e6e0;border-radius:12px;padding:16px;margin-bottom:14px;}
+  .sync-box h3{font-size:14px;font-weight:600;color:#2C2C2A;margin-bottom:10px;}
+  .sync-box p{font-size:13px;color:#5F5E5A;margin-bottom:12px;line-height:1.6;}
+  .sync-box textarea{width:100%;border:1px solid #B4B2A9;border-radius:8px;padding:10px 12px;font-size:13px;background:#fafaf7;color:#2C2C2A;outline:none;resize:vertical;min-height:80px;font-family:monospace;}
+  .sync-box textarea:focus{border-color:#534AB7;}
+  .sync-box .sbtn{display:inline-block;padding:8px 20px;border-radius:8px;border:none;font-size:14px;cursor:pointer;font-weight:500;margin-top:10px;margin-right:8px;}
+  .sync-box .sbtn-pri{background:#534AB7;color:#fff;}
+  .sync-box .sbtn-pri:active{opacity:0.85;}
+  .sync-box .sbtn-sec{background:#eee;color:#2C2C2A;}
+  .sync-box .sbtn-sec:active{opacity:0.85;}
+  .sync-box .sbtn:disabled{background:#D3D1C7;color:#888780;cursor:default;}
+  .sync-steps{background:#EEEDFE;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:13px;color:#3C3489;line-height:1.8;}
+  .sync-steps b{color:#534AB7;}
+</style>
+<script src="https://4c7201fbf9b64ba2bbafb3fe6c519008.app.codebuddy.work/sdk/4.5.9/beacon_web.min.js"></script>
+<script>
+(function(){
+  try{
+    var beacon=new BeaconAction({
+      appkey:'0WEB06U85YBSLJNL',
+      versionCode:'1.0.0',
+      channelID:'share',
+      delay:1000,
+      sessionDuration:30*60*1000,
+      isOversea:false,
+      needReportRqdEvent:false
+    });
+    beacon.onDirectUserAction('preview_page_view',{
+      'url':location.href,
+      'referrer':document.referrer,
+      'title':document.title,
+      'sandbox_id':'1c2a12c629ee4b8e8fb25c5ff3295200'
+    });
+  }catch(e){}
+})();
+</script></head>
+<body>
+<div class="wrap">
+  <div id="tipbox" class="tipbox"></div>
+
+  <div class="banner">
+    <div class="banner-ico">🐷</div>
+    <div class="banner-txt">安安的存钱罐 — 每完成一项任务就能存钱，攒够了换自己喜欢的东西！</div>
+  </div>
+
+  <div class="sg">
+    <div class="sc"><div class="sl">今日已得</div><div class="sv" id="sv-today" style="color:#3B6D11">¥0.00</div></div>
+    <div class="sc"><div class="sl">存钱罐余额</div><div class="sv" id="sv-bal" style="color:#534AB7">¥0.00</div></div>
+    <div class="sc"><div class="sl">累计已兑换</div><div class="sv" id="sv-red" style="color:#2C2C2A">¥0.00</div></div>
+  </div>
+
+  <div class="tbar">
+    <button class="tbtn on" onclick="sw('tasks',this)">每日任务</button>
+    <button class="tbtn" onclick="sw('rewards',this)">奖励商店</button>
+    <button class="tbtn" onclick="sw('sync',this)">同步数据</button>
+    <button class="tbtn" onclick="sw('history',this)">记录明细</button>
+  </div>
+
+  <div id="pnl-tasks" class="pnl on">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <button class="rstb" onclick="resetDay()">新的一天</button>
+    </div>
+    <div class="sect">作息 &amp; 生活习惯</div>
+    <div id="tl-life"></div>
+    <div class="sect">学习 &amp; 阅读</div>
+    <div id="tl-study"></div>
+    <div class="sect">家务 &amp; 好习惯</div>
+    <div id="tl-chores"></div>
+    <div class="total-bar">
+      <span>今日满分合计</span>
+      <span>¥8.10</span>
+    </div>
+  </div>
+
+  <div id="pnl-rewards" class="pnl">
+    <div class="sect">用存钱罐里的钱兑换心愿</div>
+    <div id="rwlist"></div>
+    <div class="sect">自定义兑换</div>
+    <div class="custom-box">
+      <label>输入想兑换的东西和金额</label>
+      <input type="text" id="custom-name" placeholder="比如：买一个奥特曼手办" maxlength="30">
+      <div class="row">
+        <input type="number" id="custom-price" placeholder="金额（比如 25）" min="0.1" step="0.1">
+        <button id="custom-btn" onclick="doCustomRedeem()">兑换</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pnl-sync" class="pnl">
+    <div class="sync-steps">
+      <b>📤 发给家人：</b>点"生成同步码"→复制文字→微信发给对方<br>
+      <b>📥 从家人导入：</b>复制对方发来的文字→粘贴到下方→点"导入数据"
+    </div>
+    <div class="sync-box">
+      <h3>📤 导出数据（发给家人）</h3>
+      <p>点击下面按钮生成同步码，复制后发给家人，对方导入后数据就同步了。</p>
+      <button class="sbtn sbtn-pri" onclick="doExport()">生成同步码</button>
+      <div id="export-area" style="display:none;margin-top:12px">
+        <p style="font-size:12px;color:#534AB7;margin-bottom:6px;">👆 长按下面文字全选，然后复制</p>
+        <textarea id="export-text" readonly onclick="this.select()" style="background:#f0f0ff;"></textarea>
+        <div style="margin-top:8px">
+          <button class="sbtn sbtn-pri" onclick="copyExport()">一键复制</button>
+        </div>
+      </div>
+    </div>
+    <div class="sync-box">
+      <h3>📥 导入数据（来自家人）</h3>
+      <p>把家人发来的同步码粘贴到下面，然后点"导入数据"。</p>
+      <textarea id="import-text" placeholder="粘贴家人发来的同步码…"></textarea>
+      <div style="margin-top:10px">
+        <button class="sbtn sbtn-pri" onclick="doImport()">导入数据</button>
+        <button class="sbtn sbtn-sec" onclick="clearImport()">清空</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pnl-history" class="pnl">
+    <div class="sect">收支记录</div>
+    <div id="hlist" style="border:1px solid #e8e6e0;border-radius:12px;overflow:hidden;background:#fff;"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var ST={balance:0,redeemed:0,done:{},history:[]};
+
+  try{
+    var saved=localStorage.getItem('piggy_v5');
+    if(saved){ST=JSON.parse(saved);}
+    if(!ST.history)ST.history=[];
+    if(!ST.done)ST.done={};
+    if(typeof ST.balance!=='number')ST.balance=0;
+    if(typeof ST.redeemed!=='number')ST.redeemed=0;
+  }catch(e){}
+
+  var TK={
+    life:[
+      {id:'t1',name:'按时起床',desc:'7:00前自己起床，不需要催',coin:0.5},
+      {id:'t2',name:'早晚刷牙',desc:'早晚各刷一次，认真刷满2分钟',coin:0.5},
+      {id:'t3',name:'按时睡觉',desc:'21:00前上床，不拖延',coin:0.5},
+      {id:'t4',name:'自己穿衣服',desc:'早上自己穿好衣服，不需要帮忙',coin:0.3},
+      {id:'t5',name:'饭前洗手',desc:'吃饭前主动去洗手',coin:0.2},
+      {id:'t6',name:'安静午休',desc:'午休安静休息20分钟以上',coin:0.3}
+    ],
+    study:[
+      {id:'s1',name:'完成幼儿园作业',desc:'认真完成老师布置的任务',coin:1.0},
+      {id:'s2',name:'亲子阅读15分钟',desc:'和爸爸妈妈一起读绘本',coin:0.5},
+      {id:'s3',name:'练习写数字/汉字',desc:'认真练一页，字写工整',coin:0.5},
+      {id:'s4',name:'英语跟读10分钟',desc:'跟着视频或音频认真跟读',coin:0.5},
+      {id:'s5',name:'画画或手工',desc:'完成一幅画或一个手工作品',coin:0.5}
+    ],
+    chores:[
+      {id:'c1',name:'自己整理玩具',desc:'玩完后把玩具放回原位',coin:0.5},
+      {id:'c2',name:'帮忙摆碗筷',desc:'吃饭前帮忙摆好碗筷',coin:0.3},
+      {id:'c3',name:'自己收拾书包',desc:'提前准备好第二天的书包',coin:0.3},
+      {id:'c4',name:'情绪管理好',desc:'全天没有大哭大闹，情绪稳定',coin:1.0},
+      {id:'c5',name:'主动帮助家人',desc:'主动帮爷爷奶奶或爸爸妈妈做一件小事',coin:0.5},
+      {id:'c6',name:'多喝水',desc:'全天主动喝够水，不等大人催',coin:0.2}
+    ]
+  };
+
+  var RW=[
+    {id:'r1',name:'买一本喜欢的书',price:5,ico:'📚',bg:'#E6F1FB'},
+    {id:'r2',name:'买小玩具（10元以内）',price:10,ico:'🧸',bg:'#FAEEDA'},
+    {id:'r3',name:'看一场电影',price:15,ico:'🎬',bg:'#EEEDFE'},
+    {id:'r4',name:'买零食大礼包',price:8,ico:'🍭',bg:'#FBEAF0'},
+    {id:'r5',name:'去游乐园玩一次',price:30,ico:'🎡',bg:'#EAF3DE'},
+    {id:'r6',name:'选一件新衣服',price:20,ico:'👗',bg:'#FAEEDA'},
+    {id:'r7',name:'买一个大心愿玩具',price:50,ico:'🎁',bg:'#EEEDFE'}
+  ];
+
+  var ICO={t1:'🌅',t2:'🪥',t3:'🌙',t4:'👕',t5:'🤲',t6:'😴',s1:'📝',s2:'📖',s3:'✏️',s4:'🔤',s5:'🎨',c1:'🧩',c2:'🥢',c3:'🎒',c4:'😊',c5:'🤝',c6:'💧'};
+  var IBG={t1:'#E6F1FB',t2:'#E1F5EE',t3:'#EEEDFE',t4:'#FAEEDA',t5:'#E1F5EE',t6:'#EEEDFE',s1:'#FAEEDA',s2:'#E6F1FB',s3:'#FAEEDA',s4:'#E1F5EE',s5:'#FBEAF0',c1:'#EEEDFE',c2:'#EAF3DE',c3:'#FAEEDA',c4:'#FBEAF0',c5:'#E1F5EE',c6:'#E6F1FB'};
+
+  function fmt(n){return '¥'+n.toFixed(2);}
+
+  function save(){
+    try{localStorage.setItem('piggy_v5',JSON.stringify(ST));}catch(e){}
+  }
+
+  var tipTimer=null;
+  function tip(msg){
+    var el=document.getElementById('tipbox');
+    el.textContent=msg;el.style.display='block';
+    if(tipTimer)clearTimeout(tipTimer);
+    tipTimer=setTimeout(function(){el.style.display='none';},2200);
+  }
+
+  function updStats(){
+    var today=0;
+    TK.life.concat(TK.study,TK.chores).forEach(function(t){if(ST.done[t.id])today+=t.coin;});
+    document.getElementById('sv-today').textContent=fmt(today);
+    document.getElementById('sv-bal').textContent=fmt(ST.balance);
+    document.getElementById('sv-red').textContent=fmt(ST.redeemed);
+  }
+
+  function renderTasks(){
+    ['life','study','chores'].forEach(function(cat){
+      var el=document.getElementById('tl-'+cat);
+      el.innerHTML='';
+      TK[cat].forEach(function(t){
+        var done=!!ST.done[t.id];
+        var d=document.createElement('div');
+        d.className='tr';
+        d.innerHTML=
+          '<div class="ti">'+
+            '<div class="tic" style="background:'+IBG[t.id]+'">'+ICO[t.id]+'</div>'+
+            '<div>'+
+              '<div class="tn'+(done?' done':'')+'">'+t.name+'</div>'+
+              '<div class="td2">'+t.desc+'</div>'+
+            '</div>'+
+          '</div>'+
+          '<div style="display:flex;align-items:center;gap:8px">'+
+            '<span class="tc'+(done?' dk':'')+'">'+fmt(t.coin)+'</span>'+
+            '<button class="ab" id="btn-'+t.id+'" '+
+              (done?'disabled':'')+
+              ' onclick="doTask(\''+t.id+'\',0,'+t.coin+',\''+t.name+'\')">'+
+              (done?'已完成':'领取')+
+            '</button>'+
+          '</div>';
+        el.appendChild(d);
+      });
+    });
+  }
+
+  window.doTask=function(id,_,coin,name){
+    if(ST.done[id])return;
+    ST.done[id]=true;
+    ST.balance=Math.round((ST.balance+coin)*100)/100;
+    var now=new Date();
+    var ts=(now.getMonth()+1)+'月'+now.getDate()+'日 '+
+      String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+    ST.history.unshift({type:'earn',name:name,coin:coin,time:ts});
+    if(ST.history.length>200)ST.history=ST.history.slice(0,200);
+    save();
+    updStats();renderTasks();renderRewards();renderHistory();
+    tip('棒！获得 '+fmt(coin)+' 存入安安的存钱罐');
+  };
+
+  function renderRewards(){
+    var el=document.getElementById('rwlist');
+    el.innerHTML='';
+    RW.forEach(function(r){
+      var can=ST.balance>=r.price;
+      var pct=Math.min(100,Math.round(ST.balance/r.price*100));
+      var d=document.createElement('div');
+      d.className='rc';
+      d.innerHTML=
+        '<div class="ri" style="background:'+r.bg+'">'+r.ico+'</div>'+
+        '<div style="flex:1;min-width:0">'+
+          '<div class="rn">'+r.name+'</div>'+
+          '<div class="rp">需要 '+fmt(r.price)+' · 当前 '+fmt(ST.balance)+'</div>'+
+          '<div style="display:flex;align-items:center;gap:8px;margin-top:6px">'+
+            '<div class="pb"><div class="pf" style="width:'+pct+'%"></div></div>'+
+            '<span style="font-size:12px;color:#888780">'+pct+'%</span>'+
+          '</div>'+
+        '</div>'+
+        '<button class="rbtn'+(can?' can':'')+'" '+
+          (can?'':'disabled')+
+          ' onclick="doRedeem(\''+r.id+'\','+r.price+',\''+r.name+'\')">'+
+          '兑换'+
+        '</button>';
+      el.appendChild(d);
+    });
+  }
+
+  window.doRedeem=function(id,price,name){
+    if(ST.balance<price)return;
+    if(!confirm('确认用 '+fmt(price)+' 兑换「'+name+'」吗？'))return;
+    ST.balance=Math.round((ST.balance-price)*100)/100;
+    ST.redeemed=Math.round((ST.redeemed+price)*100)/100;
+    var now=new Date();
+    var ts=(now.getMonth()+1)+'月'+now.getDate()+'日 '+
+      String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+    ST.history.unshift({type:'spend',name:name,coin:-price,time:ts});
+    save();
+    updStats();renderRewards();renderHistory();
+    tip('成功兑换「'+name+'」！');
+  };
+
+  window.doCustomRedeem=function(){
+    var nameEl=document.getElementById('custom-name');
+    var priceEl=document.getElementById('custom-price');
+    var name=nameEl.value.trim();
+    var price=parseFloat(priceEl.value);
+    if(!name){tip('请输入想兑换的东西');nameEl.focus();return;}
+    if(!price||price<=0){tip('请输入有效的金额');priceEl.focus();return;}
+    price=Math.round(price*100)/100;
+    if(ST.balance<price){tip('余额不够哦，当前只有 '+fmt(ST.balance));return;}
+    if(!confirm('确认用 '+fmt(price)+' 兑换「'+name+'」吗？'))return;
+    ST.balance=Math.round((ST.balance-price)*100)/100;
+    ST.redeemed=Math.round((ST.redeemed+price)*100)/100;
+    var now=new Date();
+    var ts=(now.getMonth()+1)+'月'+now.getDate()+'日 '+
+      String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+    ST.history.unshift({type:'spend',name:name,coin:-price,time:ts});
+    save();
+    nameEl.value='';priceEl.value='';
+    updStats();renderRewards();renderHistory();
+    tip('成功兑换「'+name+'」！');
+  };
+
+  // ===== 导出功能 =====
+  window.doExport=function(){
+    try{
+      var data={
+        balance:ST.balance,
+        redeemed:ST.redeemed,
+        done:ST.done,
+        history:ST.history.slice(0,100),
+        ver:5,
+        ts:Date.now()
+      };
+      var json=JSON.stringify(data);
+      // 缩短数据：只保留必要字段
+      var short={b:ST.balance,r:ST.redeemed,d:ST.done,h:ST.history.slice(0,100)};
+      var str=JSON.stringify(short);
+      // base64 编码（兼容中文）
+      var encoded=btoa(unescape(encodeURIComponent(str)));
+      var el=document.getElementById('export-text');
+      // 加上前缀方便识别
+      el.value='安安存钱罐同步码 v5\n'+encoded;
+      document.getElementById('export-area').style.display='block';
+      el.focus();el.select();
+      tip('同步码已生成，请复制后发给家人');
+    }catch(e){tip('生成失败，请重试');}
+  };
+
+  window.copyExport=function(){
+    var el=document.getElementById('export-text');
+    el.focus();el.select();
+    try{
+      document.execCommand('copy');
+      tip('已复制到剪贴板，去微信粘贴发给家人吧！');
+    }catch(e){
+      tip('请手动长按文字复制');
+    }
+  };
+
+  // ===== 导入功能 =====
+  window.doImport=function(){
+    var el=document.getElementById('import-text');
+    var raw=el.value.trim();
+    if(!raw){tip('请先粘贴同步码');el.focus();return;}
+
+    // 去掉前缀行
+    var lines=raw.split('\n');
+    var encoded=lines[lines.length-1].trim();
+
+    try{
+      var str=decodeURIComponent(escape(atob(encoded)));
+      var data=JSON.parse(str);
+      if(!data.b&&data.b!==0){tip('同步码格式不正确');return;}
+
+      // 合并策略：取两边数据，去重后合并
+      // 简单策略：直接覆盖为导入的数据（因为导出的一定是最新完整的）
+      ST.balance=Math.round(data.b*100)/100;
+      ST.redeemed=Math.round((data.r||0)*100)/100;
+      ST.done=data.d||{};
+      // 合并历史记录，去重
+      var allHist=data.h||[];
+      var seen={};
+      allHist.forEach(function(h){seen[h.time+'_'+h.name]=h;});
+      ST.history.forEach(function(h){seen[h.time+'_'+h.name]=h;});
+      ST.history=Object.keys(seen).map(function(k){return seen[k];});
+      // 按时间倒序
+      ST.history.sort(function(a,b){
+        return (b.time||'').localeCompare(a.time||'');
+      });
+      if(ST.history.length>200)ST.history=ST.history.slice(0,200);
+
+      save();
+      updStats();renderTasks();renderRewards();renderHistory();
+      el.value='';
+      tip('导入成功！数据已同步 ✅');
+    }catch(e){
+      tip('同步码格式不正确，请检查后重试');
+    }
+  };
+
+  window.clearImport=function(){
+    document.getElementById('import-text').value='';
+    tip('已清空');
+  };
+
+  function renderHistory(){
+    var el=document.getElementById('hlist');
+    if(!ST.history.length){
+      el.innerHTML='<div class="empty-msg">暂无记录，完成任务开始攒钱吧</div>';
+      return;
+    }
+    el.innerHTML=ST.history.slice(0,50).map(function(h){
+      return '<div class="hr">'+
+        '<span>'+h.name+'</span>'+
+        '<div style="text-align:right">'+
+          '<div class="hc'+(h.type==='spend'?' m':'')+'">'+
+            (h.type==='earn'?'+'+fmt(h.coin):fmt(h.coin))+
+          '</div>'+
+          '<div class="ht">'+h.time+'</div>'+
+        '</div>'+
+      '</div>';
+    }).join('');
+  }
+
+  window.resetDay=function(){
+    if(!confirm('确认重置今日任务？\n存钱罐余额不会清零。'))return;
+    ST.done={};
+    save();
+    updStats();renderTasks();
+    tip('新的一天，安安加油！');
+  };
+
+  window.sw=function(name,btn){
+    document.querySelectorAll('.pnl').forEach(function(p){p.classList.remove('on');});
+    document.querySelectorAll('.tbtn').forEach(function(b){b.classList.remove('on');});
+    document.getElementById('pnl-'+name).classList.add('on');
+    btn.classList.add('on');
+  };
+
+  updStats();renderTasks();renderRewards();renderHistory();
+})();
+</script>
+</body>
+</html>

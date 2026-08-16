@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/webdav/(.*)", "destination": "/api/webdav.js" }
+  ]
+}

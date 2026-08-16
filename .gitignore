@@ -1,0 +1,21 @@
+# ===== WorkBuddy 内部数据（含记忆/技能/配置，切勿提交） =====
+.workbuddy/
+
+# ===== 依赖 =====
+node_modules/
+
+# ===== 构建产物与大文件 =====
+*.apk
+*.aab
+gradle-8.2.1-all.zip
+
+# ===== 签名密钥（android/.gitignore 已覆盖部分，这里再保险一层） =====
+*.keystore
+*.jks
+
+# ===== 第三方 SDK（minified，含追踪 token，非源码） =====
+anqian-save/sdk_4.5.9_beacon_web.min.js.js
+
+# ===== 系统 / 编辑器 =====
+.DS_Store
+Thumbs.db
