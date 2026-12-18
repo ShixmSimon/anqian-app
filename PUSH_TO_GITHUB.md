@@ -6,7 +6,7 @@
 
 ## 方式一：GitHub 网页新建 + 命令行推送（推荐）
 
-1. 打开 https://github.com/new
+1. 打开 <https://github.com/new>
 2. 仓库名建议：`anqian-app`
 3. **不要**勾选 "Add a README file"（本地已有代码）
 4. 其他默认，点击 "Create repository"
@@ -21,13 +21,13 @@ cd D:\WorkBuddy\2026-06-23-11-57-40
 git config http.proxy http://127.0.0.1:7890
 
 # 添加远程（把下面换成你的仓库地址）
-git remote add origin https://github.com/你的用户名/anqian-app.git
+git remote add origin https://github.com/ShixmSimon/anqian-app.git
 
 # 推送（首次会要求 GitHub 登录 / 凭据）
 git push -u origin main
 ```
 
-> 认证说明：桌面终端会调用 Git Credential Manager 或 SSH key 完成认证。
+> 认证说明：桌面终端会调用 Git Credential Manager 或 SSH key 完成认证。  
 > 若用 HTTPS 且提示输入密码，请使用 GitHub **Personal Access Token**（不是账号登录密码）。
 
 ## 方式二：gh CLI 一键创建并推送

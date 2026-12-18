@@ -40,6 +40,7 @@
   .tr:active{transform:scale(0.995);box-shadow:0 1px 4px rgba(0,0,0,0.04);}
   .ti{display:flex;align-items:center;gap:12px;min-width:0;flex:1;}
   .tic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;background:#f5f4f0;}
+  .ti-main{min-width:0;flex:1;overflow:hidden;}
   .tn{font-size:14px;font-weight:500;color:#2C2C2A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .tn.done{text-decoration:line-through;color:#888780;}
   .td2{font-size:12px;color:#888780;margin-top:3px;}
@@ -50,6 +51,7 @@
   .ab:active:not(:disabled){transform:translateY(1px);box-shadow:0 1px 5px rgba(83,74,183,0.18);}
   .ab.ghost{background:#fff;color:#534AB7;border:1.5px solid #534AB7;box-shadow:none;}
   .ab.ghost:active{background:#EEEDFE;}
+  .wish-add{padding:4px 12px;font-size:12px;font-weight:600;}
   .rc{display:flex;align-items:center;gap:12px;padding:14px 12px;border:none;border-radius:14px;margin-bottom:10px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,0.05);}
   .ri{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;background:#f5f4f0;}
   .rn{font-size:14px;font-weight:500;}
@@ -59,6 +61,9 @@
   .rbtn{margin-left:auto;padding:6px 16px;border-radius:10px;border:1.5px solid #B4B2A9;background:#fff;font-size:13px;cursor:pointer;white-space:nowrap;font-weight:600;color:#5F5E5A;transition:all 0.2s;}
   .rbtn.can{background:#639922;color:#fff;border-color:#639922;box-shadow:0 2px 8px rgba(99,153,34,0.2);}
   .rbtn:active.can{opacity:0.9;}
+  .rw-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;margin-left:auto;}
+  .wdelbtn{padding:6px 10px;border-radius:10px;border:1.5px solid #A32D2D;background:#fff;color:#A32D2D;font-size:12px;cursor:pointer;white-space:nowrap;font-weight:500;}
+  .wdelbtn:active{background:#FDEEEE;}
   .hr{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #f0eee8;font-size:14px;background:#fff;margin-bottom:0;}
   .hr:last-child{border-bottom:none;}
   .hc{font-weight:700;color:#3B6D11;}
@@ -75,7 +80,7 @@
   .custom-box input,.custom-box select{width:100%;border:1.5px solid #d8d6cd;border-radius:10px;padding:9px 13px;font-size:14px;background:#fff;color:#2C2C2A;outline:none;transition:border-color 0.15s;}
   .custom-box input:focus,.custom-box select:focus{border-color:#534AB7;}
   .custom-box .row{display:flex;gap:10px;margin-top:8px;}
-  .custom-box .row input{flex:1;}
+  .custom-box .row input,.custom-box .row select{flex:1;min-width:0;}
   .custom-box .row button{border:none;background:linear-gradient(135deg,#6C63E0 0%,#534AB7 100%);color:#fff;border-radius:10px;padding:9px 22px;font-size:14px;cursor:pointer;font-weight:600;box-shadow:0 3px 10px rgba(83,74,183,0.2);}
   .custom-box .row button:active{opacity:0.9;}
   .custom-box .row button:disabled{background:#D3D1C7;color:#888780;box-shadow:none;}
@@ -98,7 +103,7 @@
   .task-form .row{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
   .task-form .row input,.task-form .row select{flex:1;min-width:0;border:1.5px solid #d8d6cd;border-radius:10px;padding:9px 13px;font-size:14px;outline:none;transition:border-color 0.15s;box-sizing:border-box;width:100%;}
   .task-form .row input:focus,.task-form .row select:focus{border-color:#534AB7;}
-  .delbtn{color:#A32D2D;background:#fff;border:1.5px solid #A32D2D;border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;margin-left:8px;font-weight:500;transition:all 0.15s;}
+  .delbtn{color:#A32D2D;background:#fff;border:1.5px solid #A32D2D;border-radius:8px;padding:5px 9px;font-size:12px;cursor:pointer;margin-left:0;flex-shrink:0;font-weight:500;transition:all 0.15s;}
   .delbtn:active{background:#FDEEEE;}
   .note{background:#FAEEDA;border-radius:12px;padding:12px 16px;font-size:13px;color:#5F5E5A;margin-bottom:12px;line-height:1.5;}
   .hidden{display:none !important;}
@@ -176,8 +181,18 @@
   </div>
 
   <div id="pnl-rewards" class="pnl">
-    <div class="sect">用存钱罐里的钱兑换心愿</div>
+    <div class="sect">用存钱罐里的钱兑换心愿<button class="ab ghost wish-add" onclick="toggleWishForm()">+ 添加心愿</button></div>
     <div id="rwlist"></div>
+    <div id="wish-form" class="task-form">
+      <div class="row">
+        <input type="text" id="wish-name" placeholder="心愿名称" maxlength="20" style="min-width:0;flex:1;">
+        <input type="text" id="wish-ico" placeholder="图标 emoji" maxlength="2" style="max-width:80px;flex:0 0 80px;">
+      </div>
+      <div class="row">
+        <input type="number" id="wish-price" placeholder="金额（比如 25）" min="0.1" step="0.1" style="flex:1">
+        <button class="ab" onclick="addWish()">保存</button>
+      </div>
+    </div>
     <div class="sect">自定义兑换</div>
     <div class="custom-box">
       <label>输入想兑换的东西和金额</label>
@@ -298,7 +313,7 @@
 
     <!-- 关于 -->
     <div class="sect" style="margin-top:24px;justify-content:center;color:#888780;font-weight:400;font-size:12px;">
-      <span style="cursor:pointer" onclick="showChangelog()">安安存钱罐 v1.0.5</span>
+      <span style="cursor:pointer" onclick="showChangelog()">安安存钱罐 v1.0.6</span>
     </div>
   </div>
 </div>
@@ -307,6 +322,15 @@
 <div id="changelog-mask" class="changelog-mask" onclick="event.target==this&&closeChangelog()">
   <div class="changelog-box">
     <h2>📋 版本更新记录</h2>
+    <div class="ver-block">
+      <div class="ver-title">v1.0.6</div>
+      <div class="ver-date">2026-12-18</div>
+      <ul class="ver-list">
+        <li>奖励商店新增「添加心愿」：自定义心愿可攒钱兑换，并支持两台手机同步</li>
+        <li>心愿表单改为点击按钮展开，入口移到商店标题行右侧</li>
+        <li>修复自定义任务删除按钮与金额重叠的问题</li>
+      </ul>
+    </div>
     <div class="ver-block">
       <div class="ver-title">v1.0.5</div>
       <div class="ver-date">2026-07-02</div>
@@ -380,7 +404,7 @@
 <script>
 (function(){
   "use strict";
-  var DEFAULT_ST={balance:0,redeemed:0,done:{},history:[],customTasks:[],deletedTasks:{},lastResetDate:''};
+  var DEFAULT_ST={balance:0,redeemed:0,done:{},history:[],customTasks:[],deletedTasks:{},customWishes:[],deletedWishes:{},lastResetDate:''};
   var ST=JSON.parse(JSON.stringify(DEFAULT_ST));
 
   // 安全日志：只在控制台打印，避免 alert 阻塞
@@ -402,6 +426,8 @@
     if(!ST.done || typeof ST.done!=='object' || Array.isArray(ST.done)) ST.done={};
     if(!Array.isArray(ST.customTasks)) ST.customTasks=[];
     if(!ST.deletedTasks || typeof ST.deletedTasks!=='object' || Array.isArray(ST.deletedTasks)) ST.deletedTasks={};
+    if(!Array.isArray(ST.customWishes)) ST.customWishes=[];
+    if(!ST.deletedWishes || typeof ST.deletedWishes!=='object' || Array.isArray(ST.deletedWishes)) ST.deletedWishes={};
     if(typeof ST.balance!=='number' || isNaN(ST.balance)) ST.balance=0;
     if(typeof ST.redeemed!=='number' || isNaN(ST.redeemed)) ST.redeemed=0;
     if(typeof ST.lastResetDate!=='string') ST.lastResetDate='';
@@ -421,6 +447,8 @@
         ST.history=old.history||[];
         ST.customTasks=old.customTasks||[];
         ST.deletedTasks=old.deletedTasks||{};
+        ST.customWishes=old.customWishes||[];
+        ST.deletedWishes=old.deletedWishes||{};
         ST.lastResetDate=old.lastResetDate||getToday();
       }
     }
@@ -572,6 +600,8 @@
             h:remoteData.history||[],
             c:remoteData.customTasks||[],
             dt:remoteData.deletedTasks||{},
+            w:remoteData.customWishes||[],
+            dw:remoteData.deletedWishes||{},
             l:remoteData.lastResetDate||'',
             v:remoteData.v||6,
             ts:remoteData.ts||0
@@ -603,6 +633,8 @@
       history:ST.history,
       customTasks:ST.customTasks,
       deletedTasks:ST.deletedTasks,
+      customWishes:ST.customWishes,
+      deletedWishes:ST.deletedWishes,
       lastResetDate:ST.lastResetDate,
       v:7,
       ts:Date.now()
@@ -708,10 +740,11 @@
       d.innerHTML=
         '<div class="ti">'+
           '<div class="tic" style="background:'+bg+'">'+ico+'</div>'+
-          '<div>'+
-            '<div class="tn'+(done?' done':'')+'">'+t.name+(canDelete?'<button class="delbtn" onclick="deleteTask(\''+t.id+'\')">删除</button>':'')+'</div>'+
+          '<div class="ti-main">'+
+            '<div class="tn'+(done?' done':'')+'">'+t.name+'</div>'+
             '<div class="td2">'+(t.desc||'')+'</div>'+
           '</div>'+
+          (canDelete?'<button class="delbtn" onclick="deleteTask(\''+t.id+'\')">删除</button>':'')+
         '</div>'+
         '<div style="display:flex;align-items:center;gap:8px">'+
           '<span class="tc'+(done?' dk':'')+'">'+fmt(t.coin)+'</span>'+
@@ -760,14 +793,19 @@
 
   function renderRewards(){
     var el=document.getElementById('rwlist');
+    if(!el)return;
     el.innerHTML='';
-    RW.forEach(function(r){
+    // 预设心愿 + 自定义心愿（过滤掉已删除的）
+    var custom=(ST.customWishes||[]).filter(function(w){return w && w.id && !ST.deletedWishes[w.id];});
+    var list=RW.concat(custom);
+    list.forEach(function(r){
       var can=ST.balance>=r.price;
       var pct=Math.min(100,Math.round(ST.balance/r.price*100));
+      var isCustom=String(r.id).indexOf('w_')===0;
       var d=document.createElement('div');
       d.className='rc';
       d.innerHTML=
-        '<div class="ri" style="background:'+r.bg+'">'+r.ico+'</div>'+
+        '<div class="ri" style="background:'+(r.bg||'#EEEDFE')+'">'+(r.ico||'🎁')+'</div>'+
         '<div style="flex:1;min-width:0">'+
           '<div class="rn">'+r.name+'</div>'+
           '<div class="rp">需要 '+fmt(r.price)+' · 当前 '+fmt(ST.balance)+'</div>'+
@@ -776,11 +814,14 @@
             '<span style="font-size:12px;color:#888780">'+pct+'%</span>'+
           '</div>'+
         '</div>'+
-        '<button class="rbtn'+(can?' can':'')+'" '+
-          (can?'':'disabled')+
-          ' onclick="doRedeem(\''+r.id+'\','+r.price+',\''+r.name+'\')">'+
-          '兑换'+
-        '</button>';
+        '<div class="rw-actions">'+
+          (isCustom?'<button class="wdelbtn" onclick="deleteWish(\''+r.id+'\')">删除</button>':'')+
+          '<button class="rbtn'+(can?' can':'')+'" '+
+            (can?'':'disabled')+
+            ' onclick="doRedeem(\''+r.id+'\','+r.price+',\''+r.name.replace(/'/g,"\\'")+'\')">'+
+            '兑换'+
+          '</button>'+
+        '</div>';
       el.appendChild(d);
     });
   }
@@ -821,8 +862,40 @@
     tip('成功兑换「'+name+'」！');
   };
 
+  window.addWish=function(){
+    var nameEl=document.getElementById('wish-name');
+    var priceEl=document.getElementById('wish-price');
+    var icoEl=document.getElementById('wish-ico');
+    var name=nameEl.value.trim();
+    var price=parseFloat(priceEl.value);
+    if(!name){tip('请输入心愿名称');nameEl.focus();return;}
+    if(!price||price<=0){tip('请输入有效的金额');priceEl.focus();return;}
+    price=Math.round(price*100)/100;
+    var ico=((icoEl&&icoEl.value)||'').trim()||'🎁';
+    ST.customWishes.push({id:'w_'+uid(),name:name,price:price,ico:ico,bg:'#EEEDFE'});
+    save();
+    nameEl.value='';priceEl.value='';icoEl.value='';
+    renderRewards();
+    var wf=document.getElementById('wish-form');if(wf)wf.classList.remove('on');
+    tip('已加入心愿单：'+name+'（攒够 '+fmt(price)+' 就能兑换）');
+  };
+
+  window.deleteWish=function(id){
+    if(!confirm('确认从心愿单删除这个心愿吗？'))return;
+    ST.customWishes=ST.customWishes.filter(function(w){return w.id!==id;});
+    ST.deletedWishes[id]=Date.now(); // 删除墓碑，用于同步到其他设备
+    save();
+    renderRewards();
+    tip('已从心愿单删除');
+  };
+
   window.toggleTaskForm=function(){
     var f=document.getElementById('task-form');
+    f.classList.toggle('on');
+  };
+
+  window.toggleWishForm=function(){
+    var f=document.getElementById('wish-form');
     f.classList.toggle('on');
   };
 
@@ -890,6 +963,8 @@
         h:hist,
         c:ST.customTasks,
         dt:ST.deletedTasks,
+        w:ST.customWishes,
+        dw:ST.deletedWishes,
         l:ST.lastResetDate,
         v:7,
         ts:Date.now()
@@ -954,6 +1029,8 @@
         h:hist,
         c:ST.customTasks,
         dt:ST.deletedTasks,
+        w:ST.customWishes,
+        dw:ST.deletedWishes,
         l:ST.lastResetDate,
         v:7,
         ts:Date.now()
@@ -1058,6 +1135,23 @@
         ST.customTasks=ST.customTasks.filter(function(t){return t && !ST.deletedTasks[t.id];});
       }
 
+      // 合并心愿删除记录（tombstone）：取时间戳更新的删除记录
+      var incomingDeletedWishes=data.dw||{};
+      for(var wDelId in incomingDeletedWishes){
+        if(!ST.deletedWishes[wDelId] || incomingDeletedWishes[wDelId] > ST.deletedWishes[wDelId]){
+          ST.deletedWishes[wDelId]=incomingDeletedWishes[wDelId];
+        }
+      }
+      // 合并自定义心愿：先过滤掉已删除的，再合并两侧保留的心愿
+      if(data.w&&data.w.length){
+        var wmap={};
+        ST.customWishes.forEach(function(w){if(w && !ST.deletedWishes[w.id])wmap[w.id]=w;});
+        data.w.forEach(function(w){if(w && !ST.deletedWishes[w.id])wmap[w.id]=w;});
+        ST.customWishes=Object.values(wmap);
+      }else{
+        ST.customWishes=ST.customWishes.filter(function(w){return w && !ST.deletedWishes[w.id];});
+      }
+
       if(data.l && typeof data.l==='string' && data.l > ST.lastResetDate) ST.lastResetDate=data.l;
 
       if(!silent){
@@ -1153,6 +1247,8 @@
             h:remoteData.history||[],
             c:remoteData.customTasks||[],
             dt:remoteData.deletedTasks||{},
+            w:remoteData.customWishes||[],
+            dw:remoteData.deletedWishes||{},
             l:remoteData.lastResetDate||'',
             v:remoteData.v||6,
             ts:remoteData.ts||0
@@ -1174,6 +1270,8 @@
         history:ST.history,
         customTasks:ST.customTasks,
         deletedTasks:ST.deletedTasks,
+        customWishes:ST.customWishes,
+        deletedWishes:ST.deletedWishes,
         lastResetDate:ST.lastResetDate,
         v:7,
         ts:Date.now()
@@ -1195,6 +1293,8 @@
           history:ST.history,
           customTasks:ST.customTasks,
           deletedTasks:ST.deletedTasks,
+          customWishes:ST.customWishes,
+          deletedWishes:ST.deletedWishes,
           lastResetDate:ST.lastResetDate,
           v:7,
           ts:Date.now()
@@ -1424,6 +1524,8 @@
           h:remoteData.history||[],
           c:remoteData.customTasks||[],
           dt:remoteData.deletedTasks||{},
+          w:remoteData.customWishes||[],
+          dw:remoteData.deletedWishes||{},
           l:remoteData.lastResetDate||'',
           v:remoteData.v||6,
           ts:remoteData.ts||0
@@ -1463,6 +1565,8 @@
             h:remoteData.history||[],
             c:remoteData.customTasks||[],
             dt:remoteData.deletedTasks||{},
+            w:remoteData.customWishes||[],
+            dw:remoteData.deletedWishes||{},
             l:remoteData.lastResetDate||'',
             v:remoteData.v||6,
             ts:remoteData.ts||0
@@ -1481,6 +1585,8 @@
         history:ST.history,
         customTasks:ST.customTasks,
         deletedTasks:ST.deletedTasks,
+        customWishes:ST.customWishes,
+        deletedWishes:ST.deletedWishes,
         lastResetDate:ST.lastResetDate,
         v:7,
         ts:Date.now()
@@ -1502,6 +1608,8 @@
           history:ST.history,
           customTasks:ST.customTasks,
           deletedTasks:ST.deletedTasks,
+          customWishes:ST.customWishes,
+          deletedWishes:ST.deletedWishes,
           lastResetDate:ST.lastResetDate,
           v:7,
           ts:Date.now()
